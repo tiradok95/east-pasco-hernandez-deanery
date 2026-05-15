@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catholic Parishes — Dade City Area</title>
+<meta name="theme-color" content="#0b0d10">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;600&family=Dancing+Script:wght@500;600&display=swap');
+
+:root{
+  --bg: #faf8f5;
+  --bg-gradient: linear-gradient(135deg, #faf8f5 0%, #f5f2ed 50%, #f0ede6 100%);
+  --panel: rgba(255,255,255,.9);
+  --panel-hover: rgba(255,255,255,.95);
+  --border: rgba(212,175,55,.15);
+  --border-hover: rgba(212,175,55,.4);
+  --muted: #6b7280;
+  --text: #374151;
+  --accent: #d4af37;
+  --accent-glow: rgba(212,175,55,.3);
+  --green: #10b981;
+  --green-glow: rgba(16,185,129,.2);
+  --radius: 20px;
+  --shadow: 0 20px 40px rgba(0,0,0,.1), 0 5px 15px rgba(0,0,0,.05);
+  --shadow-hover: 0 25px 50px rgba(0,0,0,.15), 0 8px 20px rgba(0,0,0,.08);
+  --glow: 0 0 30px var(--accent-glow);
+}
+
+* { box-sizing: border-box; }
+
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Roboto', ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial;
+  color: var(--text);
+  line-height: 1.6;
+  background: 
+    var(--bg-gradient),
+    url("https://sisters-of-charity-gift-shop.myshopify.com/cdn/shop/products/SH_1x1_3ba0e3b9-dfb7-4455-bc3e-9786ac87f2a0_503x503.png?v=1652716726") 
+    center/cover fixed no-repeat;
+  scroll-behavior:smooth;
+  overflow-x: hidden;
+}
+
+/* Elegant crucifix cursor */
+*{
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'>\
+<rect x='16' y='3' width='4' height='30' fill='%23d4af37' stroke='%23374151' stroke-width='1' rx='2'/>\
+<rect x='6' y='14' width='24' height='4' fill='%23d4af37' stroke='%23374151' stroke-width='1' rx='2'/>\
+<circle cx='18' cy='18' r='3' fill='%23374151' opacity='0.8'/>\
+</svg>") 18 18, crosshair;
+}
+
+/* Animated background particles */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(212,175,55,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(16,185,129,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, rgba(255,255,255,0.01) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none; z-index: -1;
+}
+@keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.02)} }
+
+/* Layout */
+.header{
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(20px) saturate(1.2);
+  background: linear-gradient(180deg, rgba(250,248,245,.95), rgba(245,242,237,.85));
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,.08);
+}
+.container{ max-width: 1200px; margin: 0 auto; padding: 20px 24px; }
+
+.title {
+  padding: 10px 0;
+  display: flex; flex-direction: row; align-items: center; gap: 24px;
+}
+.title-text {
+  display: flex; flex-direction: column; gap: 6px;
+  text-align: center; align-items: center;
+}
+.tagline {
+  margin: 0; font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+/* Sacred Heart emblem next to title */
+.title .emblem {
+  width: 130px; height: 130px; border-radius: 50%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), transparent 50%),
+    radial-gradient(ellipse at center, rgba(212,175,55,.5), rgba(212,175,55,.2) 60%, transparent 80%);
+  display: grid; place-items: center;
+  box-shadow: 
+    0 0 40px var(--accent-glow),
+    0 0 80px rgba(212,175,55,.2),
+    inset 0 2px 10px rgba(255,255,255,.3);
+  position: relative;
+  animation: divineGlow 4s ease-in-out infinite alternate;
+}
+@keyframes divineGlow {
+  0% { box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(212,175,55,.2), inset 0 2px 10px rgba(255,255,255,.3); }
+  100% { box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(212,175,55,.3), inset 0 2px 15px rgba(255,255,255,.4); }
+}
+.title .emblem::before {
+  content: ''; position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px;
+  border-radius: 50%; border: 2px solid transparent;
+  background: linear-gradient(45deg, var(--accent), transparent, var(--accent)) border-box;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  animation: rotate 8s linear infinite;
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.title .emblem img {
+  width: 112px; height: 112px; object-fit: cover; border-radius: 50%;
+  border: 2px solid rgba(212,175,55,.4); 
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,.2),
+    inset 0 2px 8px rgba(255,255,255,.2);
+  filter: brightness(1.1) contrast(1.05);
+  transition: all .3s ease;
+}
+.title .emblem:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.2) contrast(1.1);
+}
+
+.title h1{
+  margin: 0; font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.title h1::after {
+  content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px;
+}
+
+/* Main */
+.main{ padding: 40px 24px; position: relative; }
+.list{ display: grid; gap: 24px; max-width: 900px; margin: 0 auto; }
+
+/* Parish card */
+.card{
+  background: linear-gradient(145deg, var(--panel), rgba(255,255,255,.7));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; backdrop-filter: blur(10px);
+  transition: all .3s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transition: opacity .3s ease;
+}
+.card:hover { border-color: var(--border-hover); transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-hover), var(--glow); background: linear-gradient(145deg, var(--panel-hover), rgba(255,255,255,.85)); }
+.card:hover::before { opacity: 1; }
+
+.card header{ display:flex; align-items:center; justify-content:space-between; padding:24px 28px; cursor:pointer; transition: background .3s ease; }
+.card header:hover { background: rgba(212,175,55,.05); }
+
+.name-row{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.church-logo{ width:44px; height:44px; object-fit:contain; border-radius:6px; flex-shrink:0; }
+.name{ font-family:'Playfair Display',serif; font-weight:600; color:var(--text); font-size:1.25rem; letter-spacing:-0.01em; }
+
+.meta-row{ display:flex; gap:12px; align-items:center; color:var(--muted); font-size:.9rem; font-weight:400; }
+.meta-row a{ color: var(--accent); text-decoration:none; border-bottom:1px solid transparent; padding:4px 8px; border-radius:6px; transition: all .2s ease; font-weight:500; }
+.meta-row a:hover { background: var(--accent-glow); border-bottom-color: var(--accent); transform: translateY(-1px); }
+
+/* tiny cruciform separator icon */
+.meta-row .sep{
+  display:inline-grid; place-items:center; width:16px; height:16px; opacity:.9;
+}
+.meta-row .sep svg{ display:block; }
+.meta-row .sep path{ fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent-glow)); }
+
+.chev{ transition: all .3s cubic-bezier(0.4, 0, 0.2, 1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.2)); color: var(--accent); }
+.card[aria-expanded="true"] .chev{ transform: rotate(180deg) scale(1.1); }
+
+.body{ padding: 0 28px 28px; display:none; animation: slideDown .3s ease-out; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+.card[aria-expanded="true"] .body{ display:block; }
+
+.section{ margin-top:20px; padding:16px 0; border-top:1px solid rgba(255,255,255,.05); }
+.section{ margin-top:20px; padding:16px 0; border-top:1px solid rgba(212,175,55,.1); }
+.section:first-child{ border-top:none; margin-top:0; }
+.section h3{ margin:0 0 12px; font-size:1rem; font-weight:600; color:var(--green); font-family:'Roboto',sans-serif; display:flex; align-items:center; gap:8px; }
+.section h3::before{ content:''; width:8px; height:8px; background: linear-gradient(45deg, var(--green), var(--accent)); border-radius:50%; box-shadow:0 0 10px var(--green-glow); }
+
+ul{ margin:0; padding:0 0 0 20px; list-style:none; }
+ul li{ position:relative; padding:6px 0; color:var(--text); font-weight:400; line-height:1.5; }
+ul li::before{ content:'†'; position:absolute; left:-20px; color:var(--accent); font-weight:bold; top:6px; }
+
+.note{
+  margin: 60px auto 40px; color: var(--muted); text-align:center; font-size:.95rem; max-width:600px;
+  padding:24px; background: rgba(255,255,255,.6); border:1px solid rgba(212,175,55,.15);
+  border-radius: var(--radius); backdrop-filter: blur(10px); line-height:1.6; font-style: italic;
+}
+
+/* a11y */
+:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:8px; box-shadow:0 0 0 6px var(--accent-glow); }
+
+/* Responsive */
+@media (max-width: 768px){
+  .container{ padding:16px 20px; }
+  .main{ padding:30px 20px; }
+  .card header{ padding:20px 24px; }
+  .body{ padding:0 24px 24px; }
+  .name{ font-size:1.1rem; }
+  .meta-row{ gap:10px; font-size:.85rem; }
+  .list{ gap:20px; }
+}
+
+/* Staggered load-in */
+.card{ animation: fadeInUp .6s ease-out forwards; opacity:0; transform:translateY(30px); }
+.card:nth-child(1){ animation-delay:.1s } .card:nth-child(2){ animation-delay:.2s } .card:nth-child(3){ animation-delay:.3s }
+.card:nth-child(4){ animation-delay:.4s } .card:nth-child(5){ animation-delay:.5s } .card:nth-child(6){ animation-delay:.6s }
+@keyframes fadeInUp{ to{ opacity:1; transform:translateY(0) } }
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="title">
+        <!-- Sacred Heart emblem -->
+        <div class="emblem" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Rom%2C_Vatikan%2C_Basilika_St._Peter%2C_Die_Taube_des_Heiligen_Geistes_%28Cathedra_Petri%2C_Bernini%29.jpg/960px-Rom%2C_Vatikan%2C_Basilika_St._Peter%2C_Die_Taube_des_Heiligen_Geistes_%28Cathedra_Petri%2C_Bernini%29.jpg" alt="" />
+        </div>
+        <div class="title-text">
+          <h1>East Pasco-Hernandez Deanery</h1>
+          <p class="tagline">courageously living the gospel</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <div class="main container">
+    <section class="list" id="list" aria-live="polite"></section>
+    <p class="note">Schedules sometimes change. Please call ahead to confirm Mass, Adoration, and Confession times.</p>
+  </div>
+
+<script>
+const PARISHES = [
+  {
+    name: "Saint Rita Catholic Church",
+    logo: "https://i.postimg.cc/hj5b3BQW/st-rita-logo.png",
+    address: "14404 14th St, Dade City, FL 33523",
+    phone: "(352) 567-2894",
+    website: "https://stritaparish.org/",
+    mass: [
+      "Monday-Tuesday: Communion Service 8:30 AM",
+      "Wednesday-Friday: Mass 8:30 AM",
+      "Saturday Vigil: Mass 4:00 PM",
+      "Sunday Mass: 9:00 AM"
+    ],
+    massSpanish: [
+      "Miércoles: Misa 6:15 PM",
+      "Sábado: Misa 6:00 PM", 
+      "Domingo: Misa 1:00 PM"
+    ],
+    adoration: [],
+    confession: ["Thursday/Jueves: 6:00 PM"]
+  },
+  {
+    name: "Sacred Heart Catholic Church",
+    logo: "https://i.postimg.cc/tTMtmjn9/sacred-heart-logo.png",
+    address: "32145 St. Joe Road, Dade City, FL 33525",
+    phone: "(352) 588-3641",
+    website: "https://www.sacredheartdadecity.org",
+    mass: [
+      "Monday – Friday: 8:00 AM (Rosary & Divine Mercy Chaplet at 7:30 AM)",
+      "Saturday: 4:00 PM (Vigil)",
+      "Sunday: 8:00 AM & 10:30 AM"
+    ],
+    adoration: ["Friday: After 8:00 AM Daily Mass"],
+    confession: ["Saturday: 3:00 – 3:45 PM or by Appointment"]
+  },
+  {
+    name: "Saint Anthony of Padua Catholic Church",
+    logo: "https://i.postimg.cc/rmPCYk07/st-ant-of-padua.png",
+    address: "32832 Saint Anthony Way, San Antonio, FL 33576",
+    phone: "(352) 588-3081",
+    website: "https://saopccfl.org",
+    mass: [
+      "Monday – Saturday: 8:00 AM",
+      "Saturday: 5:30 PM (Vigil)",
+      "Sunday: 8:00 AM, 9:30 AM & 11:00 AM"
+    ],
+    adoration: ["Wednesday: 9:00 AM – 6:00 PM (After Daily Mass)"],
+    confession: ["Saturday: 4:00 – 5:00 PM or by Appointment"]
+  },
+  {
+    name: "Saint Leo Abbey",
+    logo: "https://i.postimg.cc/9MntNhRS/st-leo-abbey.webp",
+    address: "33601 County Road 52, Saint Leo, FL 33574",
+    phone: "(352) 588-8626",
+    website: "https://saintleoabbey.org",
+    mass: ["Monday – Saturday: 12:00 PM","Sunday: 10:00 AM"],
+    adoration: [],
+    confession: []
+  },
+  {
+    name: "Saint Anthony the Abbot Catholic Church",
+    logo: "https://i.postimg.cc/50RqkVYh/st-ant-the-abbott.jpg",
+    address: "20428 Cortez Blvd, Brooksville, FL 34601",
+    phone: "352-796-2096",
+    website: "https://www.theabbot.org",
+    mass: [
+      "Monday – Saturday: 8:00 AM",
+      "Saturday: 4:00 PM (Vigil)",
+      "Sunday: 8:00 AM & 10:00 AM",
+      "Traditional Latin Mass: Sunday's 12:00 P.M."
+    ],
+    adoration: [
+      "First Friday followed by Daily Mass with Confessions",
+      "24/7 Adoration Chapel keyless Entry (please call parish office for code)"
+    ],
+    confession: ["Saturday: 10:00 A.M.– 11:00 A.M. or by appointment"]
+  },
+  {
+    name: "St. Mary Our Lady of Sorrows",
+    logo: "https://i.postimg.cc/Nj8hhN4G/lady-of-sorrow.png",
+    address: "Masaryktown, FL",
+    phone: "(352) 796-2792",
+    website: "https://www.dosp.org/parishes/st-mary-our-lady-of-sorrows-masaryktown/",
+    mass: [
+      "Monday – Thursday: 9:00 AM",
+      "Friday: No Mass",
+      "Saturday: 4:00 PM (Vigil)",
+      "Sunday: 8:15 AM & 10:30 AM"
+    ],
+    adoration: [],
+    confession: ["Saturday: 3:00 – 3:45 PM or by Appointment with Pastor"]
+  }
+];
+
+const mapsUrl = addr => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+const telUrl  = ph   => `tel:${ph.replace(/[^+\d]/g,'')}`;
+const list = document.getElementById('list');
+
+function cardTemplate(p){
+  const id = p.name.replace(/\s+/g,'-');
+  return `
+    <article class="card" id="${id}" aria-expanded="false">
+      <header role="button" tabindex="0" aria-expanded="false" aria-controls="${id}-body">
+        <div>
+          <div class="name-row">
+            ${p.logo ? `<img class="church-logo" src="${p.logo}" alt="${p.name} logo" />` : ''}
+            <div class="name">${p.name}</div>
+          </div>
+          <div class="meta-row">
+            <a href="${mapsUrl(p.address)}" target="_blank" rel="noopener">Map</a>
+            ${p.phone ? `
+            <span class="sep" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24"><path d="M11 2h2v8h8v2h-8v8h-2v-8H3v-2h8z"/></svg>
+            </span>
+            <a href="${telUrl(p.phone)}">${p.phone}</a>` : ''}
+            ${p.website ? `
+            <span class="sep" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24"><path d="M11 2h2v8h8v2h-8v8h-2v-8H3v-2h8z"/></svg>
+            </span>
+            <a href="${p.website}" target="_blank" rel="noopener">Website</a>
+            ` : ''}
+          </div>
+        </div>
+        <svg class="chev" width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </header>
+      <div class="body" id="${id}-body">
+        <div class="section">
+          <h3>Mass Schedule</h3>
+          <ul>${p.mass.map(m=>`<li>${m}</li>`).join('')}</ul>
+        </div>
+        ${p.massSpanish && p.massSpanish.length ? `
+          <div class="section">
+            <h3>Horario de Misa en Español</h3>
+            <ul>${p.massSpanish.map(m=>`<li>${m}</li>`).join('')}</ul>
+          </div>` : ''
+        }
+        ${p.adoration.length ? `
+          <div class="section">
+            <h3>${p.adorationTitle || 'Adoration'}</h3>
+            <ul>${p.adoration.map(a=>`<li>${a}</li>`).join('')}</ul>
+          </div>` : ''
+        }
+        ${p.confession.length ? `
+          <div class="section">
+            <h3>Confession</h3>
+            <ul>${p.confession.map(c=>`<li>${c}</li>`).join('')}</ul>
+          </div>` : ''
+        }
+      </div>
+    </article>`;
+}
+
+function render(items){ 
+  list.innerHTML = items.map(cardTemplate).join('');
+  list.querySelectorAll('.card header').forEach(h=>{
+    h.addEventListener('click', ()=>toggle(h.parentElement));
+    h.addEventListener('keydown', e=>{
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(h.parentElement); }
+    });
+  });
+}
+
+function toggle(card){
+  const open = card.getAttribute('aria-expanded')==='true';
+  card.setAttribute('aria-expanded', String(!open));
+  const header = card.querySelector('header');
+  header.setAttribute('aria-expanded', String(!open));
+  if(!open){
+    setTimeout(()=>{ card.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+  }
+}
+
+render(PARISHES);
+</script>
+</body>
+</html>
